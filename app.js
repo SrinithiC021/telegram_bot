@@ -1,4 +1,5 @@
 const {Telegraf}=require('telegraf')
+const { GoogleGenAI } = require("@google/genai");
 let dotenv=require('dotenv')
 dotenv.config()
 let bot=new Telegraf(process.env.TOKEN)
@@ -10,5 +11,11 @@ bot.command('location',(ctx)=>{
     ctx.replyWithLocation(10.82696, 77.0601)
 
 })
+
+bot.on('text',async(ctx)=>{
+    let response=await callai(ctx.message.text);
+    ctx.reply(response);
+})
+
 bot.launch();
 console.log("bot started")
